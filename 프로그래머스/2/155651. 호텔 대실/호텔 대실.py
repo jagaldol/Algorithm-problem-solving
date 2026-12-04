@@ -5,22 +5,19 @@ def solution(book_time):
         HH, MM = map(int, text.split(":"))
         return HH * 60 + MM
     
-    answer = 0
-    pq = []
+    events = []
     
     for s, e in book_time:
-        start = text2time(s)
-        end = text2time(e)
-        heapq.heappush(pq, (start, True))
-        heapq.heappush(pq, (end + 10, False))
+        events.append((text2time(s), 1))
+        events.append((text2time(e) + 10, -1))
+        
+    events.sort()
     
     room = 0
-    while pq:
-        time, checkin = heapq.heappop(pq)
-        if checkin:
-            room += 1
-            answer = max(answer, room)
-        else:
-            room -= 1
+    answer = 0
+    
+    for time, delta in events:
+        room += delta
+        answer = max(answer, room)
         
     return answer
