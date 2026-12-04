@@ -3,14 +3,10 @@ import sys
 sys.setrecursionlimit(10**6)
 
 def solution(land):
-    n = len(land)
-    m = len(land[0])
-    
+    n, m = len(land), len(land[0])
     oils = [0] * m
-    
+    visited = [[False] * m for _ in range(n)]
     steps = ((1, 0), (0, 1), (-1, 0), (0, -1))
-    
-    visited = [[False for _ in range(m)] for _ in range(n)]
     
     def dfs(x, y, target_set):
         oil = 1
@@ -25,11 +21,29 @@ def solution(land):
     
     for i in range(n):
         for j in range(m):
-            if land[i][j] and not visited[i][j]:
-                visited[i][j] = True
-                target_set = set([j])
-                oil = dfs(i, j, target_set)
-                for target in target_set:
-                    oils[target] += oil
+            if not land[i][j] or visited[i][j]:
+                continue
+                
+            stack = [(i, j)]
+            visited[i][j] = True
+            oil = 0
+            columns = set()
+            
+            while stack:
+                x, y = stack.pop()
+                oil += 1
+                columns.add(y)
+                for dx, dy in steps:
+                    nx, ny = x + dx, y + dy
+                    if (
+                        0 <= nx < n and 0 <= ny < m
+                        and land[nx][ny]
+                        and not visited[nx][ny]
+                    ):
+                        visited[nx][ny] = True
+                        stack.append((nx, ny))
+                
+            for c in columns:
+                oils[c] += oil
     
     return max(oils)
