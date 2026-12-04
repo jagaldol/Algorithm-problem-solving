@@ -4,17 +4,6 @@ def solution(land):
     visited = [[False] * m for _ in range(n)]
     steps = ((1, 0), (0, 1), (-1, 0), (0, -1))
     
-    def dfs(x, y, target_set):
-        oil = 1
-        target_set.add(y)
-        
-        for dx, dy in steps:
-            nx, ny = x + dx, y + dy
-            if 0 <= nx < n and 0 <= ny < m and land[nx][ny] and not visited[nx][ny]:
-                visited[nx][ny] = True
-                oil += dfs(nx, ny, target_set)
-        return oil
-    
     for i in range(n):
         for j in range(m):
             if not land[i][j] or visited[i][j]:
