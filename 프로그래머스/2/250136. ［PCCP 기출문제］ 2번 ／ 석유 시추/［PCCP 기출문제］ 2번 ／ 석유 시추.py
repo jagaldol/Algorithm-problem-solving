@@ -1,6 +1,4 @@
-import sys
-
-sys.setrecursionlimit(10**6)
+from collections import deque
 
 def solution(land):
     n, m = len(land), len(land[0])
@@ -24,7 +22,7 @@ def solution(land):
             if not land[i][j] or visited[i][j]:
                 continue
                 
-            stack = [(i, j)]
+            stack = deque([(i, j)])
             visited[i][j] = True
             oil = 0
             columns = set()
