@@ -1,5 +1,3 @@
-from collections import deque
-
 def solution(land):
     n, m = len(land), len(land[0])
     oils = [0] * m
@@ -22,7 +20,7 @@ def solution(land):
             if not land[i][j] or visited[i][j]:
                 continue
                 
-            stack = deque([(i, j)])
+            stack = [(i, j)]
             visited[i][j] = True
             oil = 0
             columns = set()
