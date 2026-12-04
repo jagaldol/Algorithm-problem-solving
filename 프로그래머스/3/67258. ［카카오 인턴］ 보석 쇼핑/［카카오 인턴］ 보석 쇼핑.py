@@ -1,22 +1,20 @@
 def solution(gems):
-    n = len(gems)
-    cart = {}
-    left = right = 0
+    total = len(set(gems))
+    counts = {}
+    left = 0
+    best_left, best_right = 0, len(gems) - 1
     
-    a, b = 0 , 0
-    kinds = 0
-    
-    for i, gem in enumerate(gems):
-        if gem not in cart:
-            right = i
-        cart[gem] = i
+    for right, gem in enumerate(gems):
+        counts[gem] = counts.get(gem, 0) + 1
         
-        while cart[gems[left]] > left:
-            right = max(right, cart[gems[left]])
+        while len(counts) == total:
+            if right - left < best_right - best_left:
+                best_left, best_right = left, right
+            
+            removed = gems[left]
+            counts[removed] -= 1
+            if counts[removed] == 0:
+                del counts[removed]
+            
             left += 1
-        
-        if len(cart) > kinds or right - left < b - a:
-            kinds = len(cart)
-            a, b = left, right
-    
-    return a + 1, b + 1
+    return [best_left + 1, best_right + 1]
