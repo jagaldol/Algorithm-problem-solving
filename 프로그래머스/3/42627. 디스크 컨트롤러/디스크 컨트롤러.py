@@ -7,7 +7,7 @@ def solution(jobs):
     time = 0
     total = 0
     
-    while True:
+    while jobs or pq:
         while jobs and jobs[-1][0] <= time:
             start, duration, idx = jobs.pop()
             heapq.heappush(pq, (duration, start, idx))
@@ -16,10 +16,7 @@ def solution(jobs):
             duration, start, idx = heapq.heappop(pq)
             time += duration
             total += time - start
-        elif jobs:
-            time = jobs[-1][0]
         else:
-            break
-        
+            time = jobs[-1][0]
     
     return total // n
