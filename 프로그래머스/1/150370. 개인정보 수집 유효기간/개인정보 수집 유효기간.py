@@ -1,22 +1,21 @@
 def solution(today, terms, privacies):
-    year, month, day = map(int, today.split("."))
-    month += year * 12
+    def to_days(date):
+        year, month, day = map(int, date.split("."))
+        return (year * 12 + month - 1) * 28 + day - 1
     
+    today = to_days(today)
     term_map = {}
+    
     for term in terms:
-        term_type, period = term.split()
-        term_map[term_type] = int(period)
+        kind, months = term.split()
+        term_map[kind] = int(months) * 28
     
     answer = []
     
     for idx, privacy in enumerate(privacies, start=1):
-        date_str, term = privacy.split()
-        y, m, d = map(int, date_str.split("."))
-        m += 12 * y + term_map[term]
-        d -= 1
-        if m < month or (m == month and d < day):
-            print(m, month)
-            print(privacy)
+        date, kind = privacy.split()
+        expires = to_days(date) + term_map[kind]
+        if expires <= today:
             answer.append(idx)
         
     return answer
