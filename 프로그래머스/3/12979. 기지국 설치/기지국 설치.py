@@ -1,12 +1,13 @@
-from math import ceil
-
 def solution(n, stations, w):
     covered = 0
     answer = 0
+    width = 2 * w + 1
     
     for station in stations:
-        answer += max(ceil((station - w - 1 - covered) / (w * 2 + 1)), 0)
+        gap = max(station - w - 1 - covered, 0)
+        answer += (gap + width - 1) // width
         covered = station + w
     
-    answer += max(ceil((n - covered) / (w * 2 + 1)), 0)
+    gap = max(n - covered, 0)
+    answer += (gap + width - 1) // width
     return answer
