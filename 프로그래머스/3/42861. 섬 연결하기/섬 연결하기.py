@@ -9,6 +9,7 @@ def solution(n, costs):
         return x
         
     answer = 0
+    connected = 0
     
     for a, b, cost in sorted(costs, key=lambda edge: edge[2]):
         root_a, root_b = find(a), find(b)
@@ -23,5 +24,9 @@ def solution(n, costs):
         size[root_a] += size[root_b]
         
         answer += cost
+        connected += 1
+        
+        if connected == n - 1:
+            break
     
     return answer
