@@ -1,36 +1,31 @@
-import sys
-sys.setrecursionlimit(10 ** 6)
-
-visited = []
-moves = ((-1, 0), (0, -1), (1, 0), (0, 1))
-food = 0
-
-def dfs(maps, x, y):
-    if maps[x][y] == 'X':
-        return
-    global food
-    food += int(maps[x][y])
-    
-    for tx, ty in moves:
-        nx, ny = x + tx, y + ty
-        if 0 <= nx < len(maps) and 0 <= ny < len(maps[0]) and not visited[nx][ny]:
-            visited[nx][ny] = True
-            dfs(maps, nx, ny)
-
 def solution(maps):
-    global visited
-    visited = [[False for _ in maps[0]] for _ in maps]
-    
+    n, m = len(maps), len(maps[0])
+    visited = [[False] * m for _ in range(n)]
     answer = []
     
-    for i in range(len(maps)):
-        for j in range(len(maps[0])):
-            if not visited[i][j]:
-                global food
-                food = 0
-                visited[i][j] = True
-                dfs(maps, i, j)
-                if food != 0:
-                    answer.append(food)
+    steps = [(1, 0), (0, 1), (-1, 0), (0, -1)]
     
-    return sorted(answer) if len(answer) > 0 else [-1]
+    for i in range(n):
+        for j in range(m):
+            if maps[i][j] == 'X' or visited[i][j]:
+                continue
+            visited[i][j] = True
+            stack = [(i, j)]
+            food = 0
+            
+            while stack:
+                x, y = stack.pop()
+                food += int(maps[x][y])
+                for dx, dy in steps:
+                    nx, ny = x + dx, y + dy
+                    if (
+                        0 <= nx < n and 0 <= ny < m
+                        and not visited[nx][ny] and maps[nx][ny] != 'X'
+                    ):
+                        visited[nx][ny] = True
+                        stack.append((nx, ny))
+                        
+            answer.append(food)
+                
+            
+    return sorted(answer) if answer else [-1]
