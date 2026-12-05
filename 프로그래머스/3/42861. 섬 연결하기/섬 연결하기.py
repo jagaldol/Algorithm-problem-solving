@@ -1,24 +1,32 @@
-import heapq
-
 def solution(n, costs):
+    parent = list(range(n))
+    size = [1] * n
+    
+    def find(x):
+        while parent[x] != x:
+            x = parent[x]
+        return x
+    
     answer = 0
-    adj = [[] for _ in range(n)]
-    for a, b, c in costs:
-        adj[a].append((b, c))
-        adj[b].append((a, c))
+    connected = 0
     
-    
-    visited = [False] * n
-    pq = [(0, 1)]
-    
-    while pq:
-        cost, city = heapq.heappop(pq)
-        if visited[city]:
+    for a, b, cost in sorted(costs, key=lambda edge: edge[2]):
+        root_a = find(a)
+        root_b = find(b)
+        
+        if root_a == root_b:
             continue
+        
+        if size[root_a] < size[root_b]:
+            root_a, root_b = root_b, root_a
+        
+        parent[root_b] = root_a
+        size[root_a] += size[root_b]
+        
         answer += cost
-        visited[city] = True
-        for neighbor, c in adj[city]:
-            heapq.heappush(pq, (c, neighbor))
-    
+        connected += 1
+        
+        if connected == n - 1:
+            break
         
     return answer
